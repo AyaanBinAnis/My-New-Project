@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devora Labs — Websites That Bring You Clients</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080b12; --bg2: #0e1420; --bg3: #131927;
+      --neon: #00f5d4; --neon2: #7b61ff; --neon3: #ff4ecd;
+      --text: #e8edf5; --muted: #7a8499;
+      --border: rgba(255,255,255,0.07); --card: rgba(255,255,255,0.03);
+      --glow: 0 0 40px rgba(0,245,212,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(8,11,18,0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--neon); color: #080b12; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: .85rem; cursor: pointer; text-decoration: none; transition: box-shadow .2s, transform .15s; }
+    .nav-cta:hover { box-shadow: 0 0 24px rgba(0,245,212,.45); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 140px 60px 100px; position: relative; overflow: hidden; }
+    .hero::before { content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:900px; height:700px; background:radial-gradient(ellipse,rgba(0,245,212,.07) 0%,transparent 70%); pointer-events:none; }
+    .hero::after { content:''; position:absolute; bottom:-100px; right:-100px; width:500px; height:500px; background:radial-gradient(ellipse,rgba(123,97,255,.08) 0%,transparent 70%); pointer-events:none; }
+    .badge { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(0,245,212,.3); background:rgba(0,245,212,.06); color:var(--neon); padding:6px 16px; border-radius:100px; font-size:.8rem; font-weight:600; margin-bottom:36px; letter-spacing:.5px; }
+    .badge-dot { width:6px; height:6px; border-radius:50%; background:var(--neon); }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(2.6rem,5.5vw,5rem); font-weight:700; line-height:1.08; max-width:860px; margin-bottom:24px; }
+    h1 span { background:linear-gradient(135deg,var(--neon) 0%,var(--neon2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-sub { color:var(--muted); font-size:1.15rem; max-width:520px; margin-bottom:52px; line-height:1.7; }
+    .hero-actions { display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:center; }
+    .btn-primary { background:var(--neon); color:#080b12; border:none; padding:15px 34px; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; text-decoration:none; transition:box-shadow .2s,transform .15s; display:inline-block; }
+    .btn-primary:hover { box-shadow:0 0 36px rgba(0,245,212,.45); transform:translateY(-2px); }
+    .btn-ghost { border:1px solid var(--border); color:var(--text); background:transparent; padding:15px 34px; border-radius:10px; font-weight:500; font-size:1rem; cursor:pointer; text-decoration:none; transition:border-color .2s,background .2s; display:inline-block; }
+    .btn-ghost:hover { border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.03); }
+
+    /* SECTIONS */
+    section { padding: 100px 60px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .section-tag { color:var(--neon); font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+    .section-title { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; margin-bottom:16px; }
+    .section-sub { color:var(--muted); max-width:520px; line-height:1.7; }
+    .section-header { margin-bottom:60px; }
+
+    /* SELECTED WORK */
+    .work { background: var(--bg2); }
+    .work-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .work-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; position:relative; overflow:hidden; transition:border-color .25s,transform .2s,box-shadow .25s; }
+    .work-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--neon),var(--neon2)); opacity:0; transition:opacity .25s; }
+    .work-card:hover { border-color:rgba(0,245,212,.2); transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,.4),var(--glow); }
+    .work-card:hover::before { opacity:1; }
+    .work-niche { font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--neon); margin-bottom:20px; }
+    .work-row { display:flex; gap:8px; margin-bottom:10px; align-items:flex-start; }
+    .work-label { font-size:.72rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); min-width:72px; padding-top:2px; }
+    .work-value { font-size:.9rem; color:var(--text); line-height:1.5; }
+    .result-highlight { margin-top:20px; background:rgba(0,245,212,.07); border:1px solid rgba(0,245,212,.2); border-radius:10px; padding:14px 16px; font-size:.9rem; color:var(--neon); font-weight:600; }
+
+    /* SERVICES */
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .service-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:36px; transition:border-color .25s,transform .2s,box-shadow .25s; position:relative; overflow:hidden; }
+    .service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--neon),var(--neon2)); opacity:0; transition:opacity .25s; }
+    .service-card:hover { border-color:rgba(0,245,212,.2); transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,.4),var(--glow); }
+    .service-card:hover::before { opacity:1; }
+    .service-icon { width:48px; height:48px; border-radius:12px; background:rgba(0,245,212,.1); border:1px solid rgba(0,245,212,.2); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px; }
+    .service-card h3 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+    .service-card p { color:var(--muted); font-size:.9rem; line-height:1.7; }
+    .service-tag-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .tag { font-size:.7rem; font-weight:600; padding:4px 10px; border-radius:100px; border:1px solid rgba(0,245,212,.2); color:var(--neon); background:rgba(0,245,212,.05); }
+
+    /* WHY US */
+    .why { background: var(--bg2); }
+    .why-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .why-left h2 { margin-bottom:20px; }
+    .why-left p { color:var(--muted); font-size:1.05rem; line-height:1.8; margin-bottom:10px; }
+    .why-left .accent { color:var(--text); font-weight:600; }
+    .why-points { display:flex; flex-direction:column; gap:16px; }
+    .why-point { display:flex; gap:16px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; transition:border-color .2s; }
+    .why-point:hover { border-color:rgba(0,245,212,.2); }
+    .why-icon { font-size:1.3rem; margin-top:2px; flex-shrink:0; }
+    .why-point h4 { font-family:'Space Grotesk',sans-serif; font-size:.95rem; font-weight:700; margin-bottom:4px; }
+    .why-point p { color:var(--muted); font-size:.85rem; line-height:1.6; }
+
+    /* PROCESS */
+    .process-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; }
+    .process-step { padding:36px 32px; border:1px solid var(--border); position:relative; }
+    .process-step:not(:last-child)::after { content:'→'; position:absolute; right:-16px; top:44px; color:var(--neon); font-size:1.2rem; z-index:2; }
+    .step-num { font-family:'Space Grotesk',sans-serif; font-size:3rem; font-weight:900; color:rgba(0,245,212,.1); line-height:1; margin-bottom:16px; }
+    .process-step h3 { font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .process-step p { color:var(--muted); font-size:.85rem; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-visual { position:relative; height:400px; }
+    .about-card { position:absolute; background:var(--bg3); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .about-card.main { top:0; left:0; right:60px; bottom:60px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(135deg,var(--bg3) 0%,#0d1829 100%); }
+    .about-card.float { bottom:0; right:0; width:200px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .about-name { font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:4px; }
+    .about-role { color:var(--neon); font-size:.85rem; font-weight:600; }
+    .float-num { font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:900; color:var(--neon); }
+    .float-label { color:var(--muted); font-size:.8rem; }
+    .about-text h2 { margin-bottom:20px; }
+    .about-text p { color:var(--muted); line-height:1.8; margin-bottom:16px; }
+    .skills-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .skill-pill { font-size:.8rem; font-weight:600; padding:6px 14px; border-radius:100px; background:rgba(123,97,255,.1); border:1px solid rgba(123,97,255,.25); color:#a590ff; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .testimonial-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; }
+    .stars { color:#ffd700; font-size:1rem; margin-bottom:16px; }
+    .testimonial-card blockquote { color:var(--text); font-size:.95rem; line-height:1.7; margin-bottom:24px; font-style:italic; }
+    .testimonial-author { display:flex; align-items:center; gap:12px; }
+    .avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--neon),var(--neon2)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; color:#080b12; flex-shrink:0; }
+    .author-name { font-weight:700; font-size:.9rem; }
+    .author-co { color:var(--muted); font-size:.78rem; margin-top:2px; }
+
+    /* CTA */
+    .cta-section { text-align:center; background:linear-gradient(135deg,rgba(0,245,212,.05) 0%,rgba(123,97,255,.05) 100%); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .cta-section h2 { margin-bottom:16px; }
+    .cta-sub { color:var(--muted); margin-bottom:40px; max-width:520px; margin-left:auto; margin-right:auto; line-height:1.7; }
+
+    /* FOOTER */
+    footer { padding:48px 60px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .footer-links { display:flex; gap:28px; }
+    .footer-links a { color:var(--muted); text-decoration:none; font-size:.85rem; transition:color .2s; }
+    .footer-links a:hover { color:var(--text); }
+    .footer-copy { color:var(--muted); font-size:.8rem; }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:900px){
+      nav{padding:16px 24px} .nav-links{display:none}
+      section{padding:70px 24px} .hero{padding:110px 24px 70px}
+      .about-grid,.why-inner{grid-template-columns:1fr}
+      .about-visual{display:none}
+      footer{padding:32px 24px;flex-direction:column;align-items:flex-start}
+      .process-step::after{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>Devora Labs</a>
+  <ul class="nav-links">
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Free Strategy Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span class="badge-dot"></span> Now taking on new clients</div>
+  <h1>We build high-converting websites that <span>bring you clients.</span></h1>
+  <p class="hero-sub">Helping real estate brands & startups turn traffic into real leads — with websites and apps built for results, not just looks.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a Free Strategy Call →</a>
+    <a href="#work" class="btn-ghost">See Our Work</a>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section id="work" class="work">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// Selected work</div>
+      <h2 class="section-title">Results We've Delivered</h2>
+      <p class="section-sub">Not just websites — systems that generate real business outcomes for our clients.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-niche">🏠 Real Estate</div>
+        <div class="work-row"><span class="work-label">Client</span><span class="work-value">Real Estate Agency, Karachi</span></div>
+        <div class="work-row"><span class="work-label">Problem</span><span class="work-value">Getting traffic but zero leads converting</span></div>
+        <div class="work-row"><span class="work-label">Solution</span><span class="work-value">High-converting landing page with lead capture & WhatsApp integration</span></div>
+        <div class="result-highlight">📈 2.3x more inquiries within 30 days of launch</div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-niche">🚀 SaaS Startup</div>
+        <div class="work-row"><span class="work-label">Client</span><span class="work-value">B2B SaaS Founder</span></div>
+        <div class="work-row"><span class="work-label">Problem</span><span class="work-value">No product — only an idea and a deadline</span></div>
+        <div class="work-row"><span class="work-label">Solution</span><span class="work-value">Full MVP: web app + dashboard + onboarding flow</span></div>
+        <div class="result-highlight">🎯 Live in 4 weeks — first paying users in week 5</div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-niche">🛒 E-commerce</div>
+        <div class="work-row"><span class="work-label">Client</span><span class="work-value">Fashion Brand, UAE</span></div>
+        <div class="work-row"><span class="work-label">Problem</span><span class="work-value">Old site losing customers at checkout</span></div>
+        <div class="work-row"><span class="work-label">Solution</span><span class="work-value">Full e-commerce rebuild with optimised checkout & mobile UX</span></div>
+        <div class="result-highlight">💰 Cart abandonment dropped 40% in 3 weeks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// What we do</div>
+      <h2 class="section-title">End-to-End Digital Solutions</h2>
+      <p class="section-sub">Every service is designed around one goal: making your business more money.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Websites That Convert Visitors Into Clients</h3>
+        <p>We don't build pretty websites — we build websites that make your phone ring. Every page is engineered for leads, not awards.</p>
+        <div class="service-tag-list"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">WordPress</span><span class="tag">SEO</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Scalable Web Apps Built for Real Users</h3>
+        <p>Not demos — production-grade apps your actual customers will use every day. Built to handle growth from day one.</p>
+        <div class="service-tag-list"><span class="tag">React Native</span><span class="tag">Flutter</span><span class="tag">iOS</span><span class="tag">Android</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚀</div>
+        <h3>MVPs That Validate — Fast</h3>
+        <p>We'll take your idea from zero to a working product in weeks. Ship fast, learn from users, and iterate before burning budget.</p>
+        <div class="service-tag-list"><span class="tag">Rapid Build</span><span class="tag">Lean MVP</span><span class="tag">User Testing</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Designed to Drive Action</h3>
+        <p>Design that makes users do what you want — book, buy, sign up. Every screen is crafted around your conversion goal.</p>
+        <div class="service-tag-list"><span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">User Research</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <h3>Backend & APIs That Scale With You</h3>
+        <p>Robust, clean architecture under the hood. Systems that grow with your business — not ones you'll outgrow in 6 months.</p>
+        <div class="service-tag-list"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">GraphQL</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Ongoing Growth & Support</h3>
+        <p>We don't hand you a site and disappear. Monthly support, performance checks, and feature rollouts — we grow with you.</p>
+        <div class="service-tag-list"><span class="tag">SLA</span><span class="tag">Monitoring</span><span class="tag">Iterations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left reveal">
+        <div class="section-tag">// Why Devora Labs</div>
+        <h2 class="section-title">Most developers build websites.<br><span style="color:var(--neon)">We build systems that generate leads.</span></h2>
+        <p>There are thousands of developers who can put a site online. What most can't do is think about <span class="accent">your business first</span> — your customer, your funnel, your revenue.</p>
+        <p>That's the difference between a developer and a growth partner. We're the latter.</p>
+      </div>
+      <div class="why-points reveal">
+        <div class="why-point">
+          <div class="why-icon">🎯</div>
+          <div><h4>Conversion-Focused Design</h4><p>Every layout decision is made to move your visitor closer to becoming your client.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">⚡</div>
+          <div><h4>Fast & Scalable Builds</h4><p>We ship in weeks, not months — and we build it to last as you scale.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">📣</div>
+          <div><h4>Clear Communication</h4><p>No ghosting, no jargon. You always know what's happening and what comes next.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">💼</div>
+          <div><h4>Business-First Thinking</h4><p>We push back on bad ideas and suggest better ones. Your success is our metric.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// How we work</div>
+      <h2 class="section-title">A Process Built Around Your Results</h2>
+      <p class="section-sub">Transparent, collaborative, and designed to keep you in control at every stage.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Discovery Call</h3>
+        <p>We learn your business goals, target clients, and what success actually looks like for you.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Strategy & Design</h3>
+        <p>We map out the conversion funnel and design around it — not the other way around.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Build & Review</h3>
+        <p>Agile sprints with weekly demos. You see real progress — no surprises at the end.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Launch & Grow</h3>
+        <p>QA, deployment, and post-launch monitoring. We stay on until results show up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto;">
+      <div class="section-tag">// About us</div>
+      <h2 class="section-title">Built by a Senior Team.<br><span style="color:var(--neon)">Focused on Your Growth.</span></h2>
+      <p class="section-sub" style="max-width:100%">Devora Labs combines sharp business strategy with senior engineering talent. No juniors. No outsourcing. Just people who've shipped real products for real businesses.</p>
+    </div>
+
+    <!-- Team Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:0;" class="reveal">
+
+      <!-- Ahmed -->
+      <div class="service-card" style="padding:36px;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--neon2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:#080b12;flex-shrink:0;">AK</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;">Ahmed Khan</div>
+            <div style="color:var(--neon);font-size:.8rem;font-weight:600;">Founder & Business Lead</div>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">Ahmed runs client relationships, project strategy, and business operations at Devora Labs. He ensures every project is aligned to what matters — your business results, not just deliverables.</p>
+        <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+          <a href="mailto:ahmedbeings1mple27@gmail.com" style="color:var(--neon);font-size:.8rem;text-decoration:none;border:1px solid rgba(0,245,212,.2);padding:5px 12px;border-radius:100px;">📧 Email</a>
+          <a href="https://wa.me/923342228214" target="_blank" style="color:#25d366;font-size:.8rem;text-decoration:none;border:1px solid rgba(37,211,102,.2);padding:5px 12px;border-radius:100px;">💬 WhatsApp</a>
+          <a href="https://www.instagram.com/ahm2kfre4k._/" target="_blank" style="color:#e1306c;font-size:.8rem;text-decoration:none;border:1px solid rgba(225,48,108,.2);padding:5px 12px;border-radius:100px;">📸 Instagram</a>
+        </div>
+      </div>
+
+      <!-- Abdullah -->
+      <div class="service-card" style="padding:36px;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--neon2),var(--neon3));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:#fff;flex-shrink:0;">AB</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;">Abdullah Bin Anis</div>
+            <div style="color:#a590ff;font-size:.8rem;font-weight:600;">Senior Software Engineer — 6+ Years</div>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">Full Stack Developer (MERN) specialising in scalable web apps, AI/ML integration, and cloud-native systems on AWS. Previously at 10Pearls, eSpark, and Wordlab AI — with a track record of measurable outcomes on every project.</p>
+        <div class="service-tag-list" style="margin-top:16px;">
+          <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span>
+          <span class="tag">React Native</span><span class="tag">AWS</span><span class="tag">OpenAI / RAG</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://www.linkedin.com/in/abdulah-anis" target="_blank" style="color:#0a66c2;font-size:.8rem;text-decoration:none;border:1px solid rgba(10,102,194,.3);padding:5px 12px;border-radius:100px;background:rgba(10,102,194,.07);">🔗 LinkedIn Profile</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// Client results</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Our old site looked fine but brought zero leads. Devora rebuilt it in 3 weeks and within a month we were getting double the inquiries. Genuinely transformative."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">SA</div>
+          <div><div class="author-name">Sara Al-Mansoori</div><div class="author-co">Real Estate Consultant, Dubai</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had an idea and a deadline. Ahmed's team shipped a working MVP in 4 weeks. We onboarded our first paying users before I expected to even be in beta."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">KR</div>
+          <div><div class="author-name">Kamran Raza</div><div class="author-co">SaaS Founder</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"They don't just build what you ask for — they tell you when you're wrong and offer something better. That saved us months of rework and a lot of money."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">FM</div>
+          <div><div class="author-name">Fatima Mirza</div><div class="author-co">COO, Logistics Startup</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" style="text-align:center">// Let's build something</div>
+      <h2 class="section-title">Let's build a website that actually<br><span style="color:var(--neon)">brings you clients.</span></h2>
+      <p class="cta-sub">Free 30-minute strategy call. We'll review your current setup, find what's costing you leads, and tell you exactly how to fix it — no strings attached.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;">
+        <input type="email" placeholder="your@email.com" id="ctaEmail" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:15px 20px;border-radius:10px;font-size:1rem;width:280px;outline:none;font-family:inherit;" onfocus="this.style.borderColor='var(--neon)'" onblur="this.style.borderColor='var(--border)'" />
+        <button class="btn-primary" onclick="handleCTA(this)">Book a Free Strategy Call →</button>
+      </div>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;align-items:center;">
+        <a href="mailto:ahmedbeings1mple27@gmail.com" style="color:var(--neon);text-decoration:none;font-size:.88rem;display:flex;align-items:center;gap:6px;">
+          <span>📧</span> ahmedbeings1mple27@gmail.com
+        </a>
+        <a href="https://wa.me/923342228214" target="_blank" style="color:#25d366;text-decoration:none;font-size:.88rem;display:flex;align-items:center;gap:6px;">
+          <span>💬</span> WhatsApp
+        </a>
+        <a href="https://www.instagram.com/ahm2kfre4k._/" target="_blank" style="color:#e1306c;text-decoration:none;font-size:.88rem;display:flex;align-items:center;gap:6px;">
+          <span>📸</span> Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo"><span class="logo-dot"></span>Devora Labs</a>
+  <div class="footer-links">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Devora Labs. All rights reserved.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : ''; });
+  });
+
+  function handleCTA(btn) {
+    const email = document.getElementById('ctaEmail').value;
+    if (!email || !email.includes('@')) {
+      document.getElementById('ctaEmail').style.borderColor = 'var(--neon3)';
+      document.getElementById('ctaEmail').placeholder = 'Please enter your email first';
+      return;
+    }
+    btn.textContent = "✓ We'll be in touch within 24hrs!";
+    btn.style.background = '#00c9a7';
+    btn.style.pointerEvents = 'none';
+  }
+</script>
+</body>
+</html>
